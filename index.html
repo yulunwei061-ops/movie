@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head><title>電影搜尋</title></head>
+<body>
+    <input type="text" id="kw" placeholder="輸入電影片名...">
+    <button onclick="search()">搜尋</button>
+    <div id="results"></div>
+
+    <script>
+        async function search() {
+            const kw = document.getElementById('kw').value;
+            const res = await fetch(`/api?keyword=${kw}`);
+            const data = await res.json();
+            let html = '';
+            data.forEach(m => {
+                html += `<div>
+                    <h3>${m.title}</h3>
+                    <img src="${m.poster}" width="100">
+                    <br><a href="${m.link}" target="_blank">查看詳情</a>
+                </div><hr>`;
+            });
+            document.getElementById('results').innerHTML = html;
+        }
+    </script>
+</body>
+</html>
